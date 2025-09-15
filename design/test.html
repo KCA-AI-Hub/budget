@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테스트 페이지</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .test-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>테스트 페이지</h1>
+    
+    <div class="test-box success">
+        <h2>✅ 기본 HTML/CSS 테스트</h2>
+        <p>이 페이지가 제대로 보인다면 기본적인 HTML과 CSS는 작동하고 있습니다.</p>
+    </div>
+    
+    <div class="test-box">
+        <h2>🔍 문제 진단</h2>
+        <p>메인 페이지가 보이지 않는다면 다음을 확인해보세요:</p>
+        <ul>
+            <li>브라우저 개발자 도구(F12)에서 오류 메시지 확인</li>
+            <li>CSS 파일 경로가 올바른지 확인</li>
+            <li>JavaScript 파일 경로가 올바른지 확인</li>
+        </ul>
+    </div>
+    
+    <div class="test-box">
+        <h2>📁 파일 구조 확인</h2>
+        <p>현재 디렉토리에 다음 파일들이 있어야 합니다:</p>
+        <ul>
+            <li>index.html</li>
+            <li>styles.css</li>
+            <li>script.js</li>
+        </ul>
+    </div>
+    
+    <div class="test-box">
+        <h2>🚀 메인 페이지로 이동</h2>
+        <p><a href="index.html">여기를 클릭하여 메인 페이지로 이동</a></p>
+    </div>
+    
+    <script>
+        console.log('테스트 페이지가 로드되었습니다.');
+        
+        // 간단한 JavaScript 테스트
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM이 로드되었습니다.');
+            
+            // 파일 존재 여부 확인
+            fetch('styles.css')
+                .then(response => {
+                    if (response.ok) {
+                        console.log('✅ styles.css 파일을 찾을 수 있습니다.');
+                    } else {
+                        console.log('❌ styles.css 파일을 찾을 수 없습니다.');
+                    }
+                })
+                .catch(error => {
+                    console.log('❌ styles.css 파일 접근 오류:', error);
+                });
+                
+            fetch('script.js')
+                .then(response => {
+                    if (response.ok) {
+                        console.log('✅ script.js 파일을 찾을 수 있습니다.');
+                    } else {
+                        console.log('❌ script.js 파일을 찾을 수 없습니다.');
+                    }
+                })
+                .catch(error => {
+                    console.log('❌ script.js 파일 접근 오류:', error);
+                });
+        });
+    </script>
+</body>
+</html>
+

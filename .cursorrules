@@ -1,0 +1,131 @@
+# Flask + Tailwind CSS Project Rules
+
+## Project Structure
+Keep the structure simple and focused:
+
+```
+/
+├── app.py                 # Main Flask application
+├── config.py             # Configuration settings
+├── pyproject.toml        # Python project configuration (uv)
+├── uv.lock               # Locked dependencies (uv)
+├── package.json          # Node.js dependencies (Tailwind)
+├── tailwind.config.js    # Tailwind configuration
+├── templates/            # Jinja2 HTML templates
+│   ├── base.html         # Base template
+│   └── *.html            # Page templates
+├── static/               # Static assets
+│   ├── css/              # Compiled CSS
+│   ├── js/               # JavaScript files
+│   └── images/           # Image assets
+├── src/                  # Source files
+│   └── styles/           # Tailwind source files
+└── instance/             # Instance-specific files (config, db)
+```
+
+## Development Guidelines
+
+### Flask Best Practices
+- Use Flask blueprints only when necessary (>5 routes per domain)
+- Keep routes in app.py for simple projects
+- Use environment variables for configuration
+- Implement proper error handling with custom error pages
+- Use Flask-WTF for form handling and CSRF protection
+
+### Tailwind CSS Guidelines
+- Use utility-first approach
+- Create custom components in base.html or separate partials
+- Compile CSS using Tailwind CLI: `npx tailwindcss -i src/styles/input.css -o static/css/style.css --watch`
+- Use responsive design patterns (mobile-first)
+- Leverage Tailwind's design system (spacing, colors, typography)
+
+### File Organization
+- Keep templates in /templates directory
+- Store compiled CSS in /static/css
+- Place custom JavaScript in /static/js
+- Use /src/styles for Tailwind source files
+- Keep configuration files in project root
+
+### Code Style
+- Follow PEP 8 for Python code
+- Use meaningful variable and function names
+- Add docstrings for functions and classes
+- Keep functions small and focused
+- Use type hints where beneficial
+
+### HTML/Template Guidelines
+- Extend base.html for consistent layout
+- Use Jinja2 template inheritance effectively
+- Keep HTML semantic and accessible
+- Use Tailwind classes consistently
+- Minimize inline styles
+
+### JavaScript Guidelines
+- Use modern ES6+ syntax
+- Keep JavaScript modular and organized
+- Minimize global variables
+- Use event delegation for dynamic content
+- Progressive enhancement approach
+
+## Development Commands
+
+### Setup
+```bash
+uv sync                    # Install Python dependencies
+npm install               # Install Node.js dependencies
+```
+
+### Development
+```bash
+uv run flask run --debug   # Start Flask development server
+npx tailwindcss -i src/styles/input.css -o static/css/style.css --watch
+```
+
+### Production Build
+```bash
+npx tailwindcss -i src/styles/input.css -o static/css/style.css --minify
+```
+
+## Security Considerations
+- Use Flask-WTF for CSRF protection
+- Validate all user inputs
+- Use secure session configuration
+- Implement proper authentication if needed
+- Never commit secrets to version control
+
+## Performance Guidelines
+- Minify CSS for production
+- Optimize images before adding to static/images
+- Use Flask caching for expensive operations
+- Implement proper database indexing if using databases
+- Consider CDN for static assets in production
+
+## Testing
+- Write unit tests for Flask routes
+- Test template rendering
+- Validate form submissions
+- Test responsive design on multiple devices
+- Use pytest for Python testing with uv: `uv run pytest`
+
+## Dependencies Management
+- Use uv for fast dependency management and virtual environments
+- Define dependencies in pyproject.toml [project.dependencies]
+- Use uv.lock for reproducible builds
+- Add new dependencies: `uv add package-name`
+- Add development dependencies: `uv add --dev package-name`
+- Update dependencies: `uv lock --upgrade`
+- Keep dependencies minimal
+- Regular security updates
+- Document why each dependency is needed
+
+### Common uv Commands
+```bash
+uv init                    # Initialize new project
+uv add flask              # Add runtime dependency
+uv add --dev pytest       # Add development dependency
+uv remove package-name    # Remove dependency
+uv sync                   # Install dependencies from lock file
+uv run command            # Run command in virtual environment
+uv lock                   # Update lock file
+uv tree                   # Show dependency tree
+```

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토스뱅크 스타일 예산관리 시스템</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>예산관리 시스템</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#dashboard" class="nav-link active">대시보드</a>
+                    <a href="#data-input" class="nav-link">데이터 입력</a>
+                    <a href="#revenue" class="nav-link">수익 분석</a>
+                    <a href="#expense" class="nav-link">지출 분석</a>
+                    <a href="#forecast" class="nav-link">향후 예측</a>
+                    <a href="#settings" class="nav-link">설정</a>
+                </nav>
+                <div class="user-menu">
+                    <i class="fas fa-user-circle"></i>
+                    <span>관리자</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section">
+                <div class="dashboard-header">
+                    <h2 class="section-title">예산 대시보드</h2>
+                    <p class="section-subtitle">2024년 사업별 수익과 지출 현황을 한눈에 확인하세요</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>총 수익</h3>
+                            <div class="amount" id="total-revenue">₩2,847억</div>
+                            <div class="trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="revenue-trend">12.5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>총 지출</h3>
+                            <div class="amount" id="total-expense">₩1,923억</div>
+                            <div class="trend negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span id="expense-trend">8.3%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>순이익</h3>
+                            <div class="amount" id="net-profit">₩924억</div>
+                            <div class="trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="profit-trend">18.7%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>수익률</h3>
+                            <div class="amount" id="profit-margin">32.5%</div>
+                            <div class="trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span id="margin-trend">2.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>월별 수익/지출 추이</h3>
+                            <div class="chart-controls">
+                                <select id="chart-period" class="select-sm">
+                                    <option value="12">12개월</option>
+                                    <option value="6">6개월</option>
+                                    <option value="3">3개월</option>
+                                </select>
+                            </div>
+                        </div>
+                        <canvas id="revenueExpenseChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>사업별 수익 비중</h3>
+                            <div class="chart-controls">
+                                <button class="btn btn-outline btn-sm" onclick="toggleChartView('pie')">원형</button>
+                                <button class="btn btn-outline btn-sm" onclick="toggleChartView('bar')">막대</button>
+                            </div>
+                        </div>
+                        <canvas id="revenuePieChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Business Performance Table -->
+                <div class="performance-section">
+                    <div class="section-header">
+                        <h3>사업별 성과 분석</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-outline" onclick="exportData()">
+                                <i class="fas fa-download"></i>
+                                데이터 내보내기
+                            </button>
+                            <button class="btn btn-primary" onclick="refreshData()">
+                                <i class="fas fa-sync-alt"></i>
+                                데이터 새로고침
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="performance-table" id="business-table">
+                            <thead>
+                                <tr>
+                                    <th>사업명</th>
+                                    <th>수익 (억원)</th>
+                                    <th>지출 (억원)</th>
+                                    <th>순이익 (억원)</th>
+                                    <th>수익률 (%)</th>
+                                    <th>전년 대비</th>
+                                    <th>상태</th>
+                                </tr>
+                            </thead>
+                            <tbody id="business-table-body">
+                                <!-- 데이터가 JavaScript로 동적 생성됩니다 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Input Section -->
+            <section id="data-input" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">데이터 입력</h2>
+                    <p class="section-subtitle">5개년 데이터를 직접 입력하거나 엑셀 파일을 업로드하여 분석 데이터를 관리하세요</p>
+                </div>
+
+                <div class="data-input-grid">
+                    <!-- Manual Data Input -->
+                    <div class="data-input-card">
+                        <h3>수동 데이터 입력</h3>
+                        <p>5개년간의 사업별 수익과 지출 데이터를 직접 입력하세요</p>
+                        
+                        <div class="year-selector">
+                            <label>분석 연도:</label>
+                            <select id="analysis-year" class="select">
+                                <option value="2024">2024년</option>
+                                <option value="2023">2023년</option>
+                                <option value="2022">2022년</option>
+                                <option value="2021">2021년</option>
+                                <option value="2020">2020년</option>
+                            </select>
+                        </div>
+
+                        <div class="business-inputs">
+                            <h4>사업별 데이터 입력</h4>
+                            
+                            <div class="business-input-group">
+                                <label>AI 기술</label>
+                                <div class="input-row">
+                                    <input type="number" class="input" id="ai-revenue" placeholder="수익 (억원)" min="0" step="0.1">
+                                    <input type="number" class="input" id="ai-expense" placeholder="지출 (억원)" min="0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="business-input-group">
+                                <label>클라우드 서비스</label>
+                                <div class="input-row">
+                                    <input type="number" class="input" id="cloud-revenue" placeholder="수익 (억원)" min="0" step="0.1">
+                                    <input type="number" class="input" id="cloud-expense" placeholder="지출 (억원)" min="0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="business-input-group">
+                                <label>데이터 분석</label>
+                                <div class="input-row">
+                                    <input type="number" class="input" id="data-revenue" placeholder="수익 (억원)" min="0" step="0.1">
+                                    <input type="number" class="input" id="data-expense" placeholder="지출 (억원)" min="0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="business-input-group">
+                                <label>보안 솔루션</label>
+                                <div class="input-row">
+                                    <input type="number" class="input" id="security-revenue" placeholder="수익 (억원)" min="0" step="0.1">
+                                    <input type="number" class="input" id="security-expense" placeholder="지출 (억원)" min="0" step="0.1">
+                                </div>
+                            </div>
+
+                            <div class="business-input-group">
+                                <label>기타 사업</label>
+                                <div class="input-row">
+                                    <input type="number" class="input" id="other-revenue" placeholder="수익 (억원)" min="0" step="0.1">
+                                    <input type="number" class="input" id="other-expense" placeholder="지출 (억원)" min="0" step="0.1">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-actions">
+                            <button class="btn btn-primary" onclick="saveManualData()">
+                                <i class="fas fa-save"></i>
+                                데이터 저장
+                            </button>
+                            <button class="btn btn-outline" onclick="clearManualData()">
+                                <i class="fas fa-eraser"></i>
+                                입력 초기화
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Excel File Upload -->
+                    <div class="data-input-card">
+                        <h3>엑셀 파일 업로드</h3>
+                        <p>엑셀 파일을 업로드하여 대량 데이터를 한 번에 입력하세요</p>
+                        
+                        <div class="file-upload-area" id="file-upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-file-excel"></i>
+                            </div>
+                            <p>엑셀 파일을 여기에 드래그하거나 클릭하여 선택하세요</p>
+                            <input type="file" id="excel-file" accept=".xlsx,.xls" style="display: none;">
+                            <button class="btn btn-outline" onclick="document.getElementById('excel-file').click()">
+                                <i class="fas fa-upload"></i>
+                                파일 선택
+                            </button>
+                        </div>
+
+                        <div class="file-info" id="file-info" style="display: none;">
+                            <h4>파일 정보</h4>
+                            <div class="file-details">
+                                <p><strong>파일명:</strong> <span id="file-name"></span></p>
+                                <p><strong>크기:</strong> <span id="file-size"></span></p>
+                                <p><strong>업로드 시간:</strong> <span id="upload-time"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="excel-template">
+                            <h4>엑셀 템플릿 다운로드</h4>
+                            <p>올바른 형식으로 데이터를 입력하기 위한 템플릿을 다운로드하세요</p>
+                            <button class="btn btn-outline" onclick="downloadExcelTemplate()">
+                                <i class="fas fa-download"></i>
+                                템플릿 다운로드
+                            </button>
+                        </div>
+
+                        <div class="upload-actions">
+                            <button class="btn btn-primary" id="process-excel" onclick="processExcelFile()" disabled>
+                                <i class="fas fa-cogs"></i>
+                                데이터 처리
+                            </button>
+                            <button class="btn btn-outline" onclick="clearExcelData()">
+                                <i class="fas fa-trash"></i>
+                                파일 제거
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Preview -->
+                <div class="data-preview-section" id="data-preview" style="display: none;">
+                    <div class="section-header">
+                        <h3>데이터 미리보기</h3>
+                        <p>업로드된 데이터를 확인하고 수정할 수 있습니다</p>
+                    </div>
+                    
+                    <div class="preview-table-container">
+                        <table class="preview-table" id="preview-table">
+                            <thead>
+                                <tr>
+                                    <th>연도</th>
+                                    <th>사업명</th>
+                                    <th>수익 (억원)</th>
+                                    <th>지출 (억원)</th>
+                                    <th>순이익 (억원)</th>
+                                    <th>수익률 (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="preview-table-body">
+                                <!-- 미리보기 데이터가 여기에 표시됩니다 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="preview-actions">
+                        <button class="btn btn-primary" onclick="confirmDataImport()">
+                            <i class="fas fa-check"></i>
+                            데이터 확정 및 분석
+                        </button>
+                        <button class="btn btn-outline" onclick="editPreviewData()">
+                            <i class="fas fa-edit"></i>
+                            데이터 수정
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Analysis Section -->
+            <section id="revenue" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">수익 분석</h2>
+                    <p class="section-subtitle">사업별 수익 구조와 성장 패턴을 분석합니다</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3>수익 성장률 분석</h3>
+                        <canvas id="revenueGrowthChart"></canvas>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h3>계절별 수익 패턴</h3>
+                        <canvas id="seasonalRevenueChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expense Analysis Section -->
+            <section id="expense" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">지출 분석</h2>
+                    <p class="section-subtitle">지출 구조와 효율성을 분석합니다</p>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h3>지출 카테고리별 분석</h3>
+                        <canvas id="expenseCategoryChart"></canvas>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h3>지출 효율성 지표</h3>
+                        <div class="efficiency-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">인건비 비율</span>
+                                <span class="metric-value">28.5%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">운영비 비율</span>
+                                <span class="metric-value">45.2%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">투자비 비율</span>
+                                <span class="metric-value">26.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast Section -->
+            <section id="forecast" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">향후 예측</h2>
+                    <p class="section-subtitle">과거 데이터 기반으로 향후 12개월을 예측합니다</p>
+                </div>
+
+                <div class="forecast-container">
+                    <div class="forecast-chart">
+                        <h3>향후 12개월 수익/지출 예측</h3>
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                    
+                    <div class="forecast-insights">
+                        <h3>예측 인사이트</h3>
+                        <div class="insight-cards">
+                            <div class="insight-card">
+                                <i class="fas fa-lightbulb"></i>
+                                <h4>수익 전망</h4>
+                                <p>AI 기술 투자 확대로 2025년 수익 15% 증가 예상</p>
+                            </div>
+                            <div class="insight-card">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>주의사항</h4>
+                                <p>인건비 상승으로 인한 수익률 압박 예상</p>
+                            </div>
+                            <div class="insight-card">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>성장 기회</h4>
+                                <p>신규 사업 진출로 인한 시장 확장 가능성</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">설정</h2>
+                    <p class="section-subtitle">시스템 설정과 데이터 관리</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>데이터 업데이트</h3>
+                        <div class="setting-item">
+                            <label>자동 업데이트</label>
+                            <input type="checkbox" id="auto-update" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>업데이트 주기</label>
+                            <select class="select">
+                                <option>매일</option>
+                                <option>매주</option>
+                                <option>매월</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">설정 저장</button>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>알림 설정</h3>
+                        <div class="setting-item">
+                            <label>이메일 알림</label>
+                            <input type="checkbox" id="email-notification">
+                        </div>
+                        <div class="setting-item">
+                            <label>임계값 알림</label>
+                            <input type="number" class="input" placeholder="수익률 임계값 (%)">
+                        </div>
+                        <button class="btn btn-primary">설정 저장</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
