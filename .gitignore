@@ -317,18 +317,247 @@ Thumbs.db
 *.swo
 *~
 
-# Flask specific
+# =============================================================================
+# PROJECT SPECIFIC - Budget Management System
+# =============================================================================
+
+# Backend (Flask) specific
+backend/src/instance/
+backend/src/instance/*.db
+backend/src/instance/*.sqlite3
+backend/*.db
+backend/*.sqlite3
+backend/budget.db
+backend/uploads/
+backend/temp/
+backend/logs/
+backend/.env
+backend/.env.local
+backend/.env.production
+
+# Frontend (React/Vite) specific
+frontend/dist/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Project specific files
+run-backend.bat
+run-frontend.bat
+start.bat
+start-simple.bat
+*.bat
+*.cmd
+
+# User guides and development files
+QUICK_START.md
+IMPLEMENTATION_CHECKLIST.md
+PHASE_*.md
+TESTING_FRAMEWORK.md
+
+# Sample and test data
+backend/src/utils/sample_data.py
+backend/src/utils/simple_sample_data.py
+backend/populate_data.py
+backend/simple_populate.py
+backend/check_data.py
+test_backend.py
+
+# Specifications and documentation
+specs/
+.specify/
+.claude/
+
+# Korean documentation (if temporary)
+개발기능요구사항.md
+
+# =============================================================================
+# LANGUAGE SPECIFIC
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+*.mo
+*.pot
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
 instance/
 .webassets-cache
-*.db
+.scrapy
+docs/_build/
+.pybuilder/
+target/
+.ipynb_checkpoints
+profile_default/
+ipython_config.py
+.python-version
+#Pipfile.lock
+#poetry.lock
+.pdm.toml
+__pypackages__/
+celerybeat-schedule
+celerybeat.pid
+*.sage.py
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.spyderproject
+.spyproject
+.ropeproject
+/site
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+cython_debug/
+.idea/
+.venv/
+uv.lock
 
-# Upload files (if storing locally)
-uploads/
+# Node.js / React / JavaScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+pids
+*.pid
+*.seed
+*.pid.lock
+coverage/
+*.lcov
+.nyc_output
+.grunt
+bower_components
+.lock-wscript
+build/Release
+jspm_packages/
+web_modules/
+*.tsbuildinfo
+.npm
+.eslintcache
+.stylelintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.node_repl_history
+*.tgz
+.yarn-integrity
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+.cache
+.parcel-cache
+.next
+out
+.nuxt
+dist
+.cache/
+.out
+.storybook-out
+storybook-static
+dist/
+.vuepress/dist
+.temp
+.cache
+.docusaurus
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+.vscode-test
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# =============================================================================
+# DEVELOPMENT TOOLS & OS
+# =============================================================================
+
+# Tailwind CSS
+static/css/style.css
+static/css/*.map
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup and temporary files
+*.bak
+*.backup
+*.old
+tmp/
 temp/
+.tmp/
 
-# Log files
-*.log
-logs/
+# =============================================================================
+# DATABASE & SECURITY
+# =============================================================================
 
 # Database files
 *.sqlite
@@ -340,12 +569,6 @@ config_local.py
 .env.local
 .env.production
 
-# Backup files
-*.bak
-*.backup
-*.old
-
-# Temporary files
-tmp/
-temp/
-.tmp/
+# Upload and log directories
+uploads/
+logs/

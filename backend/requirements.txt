@@ -1,0 +1,34 @@
+# Core Flask dependencies
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-WTF==1.1.1
+Werkzeug==2.3.7
+
+# Database drivers (PostgreSQL optional for development)
+# psycopg2-binary==2.9.7  # PostgreSQL adapter - uncomment for production
+
+# Data analysis and ML
+pandas==2.1.1
+numpy==1.25.2
+scikit-learn==1.3.0
+
+# File processing
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Testing
+pytest==7.4.2
+pytest-flask==1.2.0
+pytest-cov==4.1.0
+
+# Development tools
+black==23.9.1
+flake8==6.1.0
+isort==5.12.0
+
+# Security
+cryptography==41.0.4
+
+# Utilities
+python-dotenv==1.0.0
+marshmallow==3.20.1
